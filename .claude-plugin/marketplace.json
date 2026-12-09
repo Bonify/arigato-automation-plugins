@@ -1,0 +1,21 @@
+{
+  "name": "arigato-automation",
+  "owner": {
+    "name": "Bonify",
+    "url": "https://www.bonify.io"
+  },
+  "metadata": {
+    "description": "Plugins that connect AI apps to Arigato Automation, the workflow app for Shopify."
+  },
+  "plugins": [
+    {
+      "name": "arigato",
+      "displayName": "Arigato Automation",
+      "source": "./claude/arigato",
+      "description": "Work on your Arigato Automation workflows from Claude: build a workflow that fits the ones you have, run it on a schedule or in bulk, copy one, check the whole account, check all your workflows for conflicts and waste, work with variables and stored values, find out why a run failed, write and check Twig, and review a workflow before you turn it on.",
+      "homepage": "https://arigato.docs.bonify.io",
+      "category": "productivity",
+      "keywords": ["shopify", "arigato", "automation", "workflows", "twig"]
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+# Arigato Automation plugins for AI apps
+
+Plugins that connect an AI app to [Arigato Automation](https://apps.shopify.com/mr-arigato-task-automator), the workflow app for Shopify. With one installed, you can ask the AI app to work on your store's workflows with you: build one, find out why a run failed, write Twig, check the whole account, and more.
+
+You need a Shopify store with Arigato Automation installed.
+
+## What is here
+
+| AI app | Plugin | Folder |
+|---|---|---|
+| Claude (the desktop app and Claude Code) | Arigato Automation | `claude/arigato` |
+
+A plugin has two parts:
+
+- **The connection** to the Arigato Automation server, which gives the AI app its tools. There is no key to copy: you sign in with Shopify.
+- **Nine skills.** A skill is a set of instructions that tells the AI app how to do a job with the tools, so you only ask in your own words.
+
+| Skill | What it does |
+|---|---|
+| `build-optimized-workflows` | Make a workflow, or add steps to one, in a way that fits the workflows you have |
+| `debug-workflow-run` | Find out why a run failed, was skipped, or did not start |
+| `review-workflow` | Explain a workflow and check it before you turn it on |
+| `write-twig` | Write and check Twig and Custom Action code |
+| `schedules-and-bulk-runs` | Run a workflow on many objects: schedules, bulk runs, filters |
+| `store-health-check` | Check the whole account: usage, failures, queues, integrations |
+| `workflow-health-check` | Check every workflow together: conflicts, waste, copies, steps that can only fail |
+| `copy-and-reuse-workflows` | Use the Library, and export and import to copy a workflow |
+| `variables-and-storage` | Work with workflow variables, global variables and the Arigato Database |
+
+## Install in Claude
+
+### The Claude desktop app
+
+1. Open **Plugins** in the sidebar.
+2. Choose **Add**, then **Add marketplace**, and enter `Bonify/arigato-automation-plugins`.
+3. Install **Arigato Automation** from the list.
+4. On the plugin's page, under **Connectors**, choose **Connect** and sign in with Shopify.
+
+### Claude Code (the command line)
+
+```
+claude plugin marketplace add Bonify/arigato-automation-plugins
+claude plugin install arigato@arigato-automation
+```
+
+Then type `/mcp` in Claude Code and sign in to `plugin:arigato:arigato`.
+
+## Sign in, and what the AI app can do
+
+The first time the AI app uses the server, a page opens in Arigato Automation in your Shopify admin. It names the store, and you choose what the AI app can do:
+
+- **See your workflows.** Always included.
+- **Change and run workflows.** You are asked each time before it publishes changes, deletes a workflow or empties a queue.
+- **Read store data.** Products, collections, store settings and stored values. Never customers or orders.
+
+A connection works for one store: the store you are in when you sign in. To disconnect, open Arigato Automation and go to My Account, Connected apps.
+
+## Updates
+
+In the Claude desktop app, open the marketplace and choose **Check for updates**, or turn on **Sync automatically**. In Claude Code, run `claude plugin marketplace update arigato-automation`.
+
+## Another AI app
+
+An AI app that has no plugin here can still connect: add the server address `https://apps.bonify.io/api/v2/mcp` as a connector (an "MCP server") and sign in with Shopify. You get the same tools, without the skills.
+
+## Help
+
+- The AI Agents page in Arigato Automation lists every tool.
+- Documentation: https://arigato.docs.bonify.io
+- Support: support@bonify.io

@@ -1,0 +1,13 @@
+{
+  "name": "arigato",
+  "displayName": "Arigato Automation",
+  "version": "0.1.0",
+  "description": "Work on your Arigato Automation workflows from Claude: build a workflow that fits the ones you have, run it on a schedule or in bulk, copy one, check the whole account, check all your workflows for conflicts and waste, work with variables and stored values, find out why a run failed, write and check Twig, and review a workflow before you turn it on.",
+  "author": {
+    "name": "Bonify",
+    "url": "https://www.bonify.io"
+  },
+  "homepage": "https://arigato.docs.bonify.io",
+  "repository": "https://github.com/Bonify/arigato-automation-plugins",
+  "keywords": ["shopify", "arigato", "automation", "workflows", "twig"]
+}
