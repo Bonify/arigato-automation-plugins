@@ -37,6 +37,12 @@
       "displayName": "Arigato Automation (Bryan local)",
       "source": "./testing/arigato-bryan-local",
       "description": "TESTING ONLY. The Arigato Automation plugin, connected to the Bryan local environment."
+    },
+    {
+      "name": "arigato-dan-local",
+      "displayName": "Arigato Automation (Dan local)",
+      "source": "./testing/arigato-dan-local",
+      "description": "TESTING ONLY. The Arigato Automation plugin, connected to the Dan local environment."
     }
   ]
 }

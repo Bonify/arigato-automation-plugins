@@ -12,6 +12,7 @@ aa-p1|aa-p1|https://aa-p1.projects.bonify.io/api/v2/mcp
 aa-p2|aa-p2|https://aa-p2.projects.bonify.io/api/v2/mcp
 aa-p3|aa-p3|https://aa-p3.projects.bonify.io/api/v2/mcp
 bryan-local|Bryan local|https://bryan-bonify.ngrok.io/api/v2/mcp
+dan-local|Dan local|https://djp.ngrok.io/api/v2/mcp
 "
 
 rm -rf testing
