@@ -43,7 +43,7 @@ claude plugin marketplace add Bonify/arigato-automation-plugins
 claude plugin install arigato@arigato-automation
 ```
 
-Then type `/mcp` in Claude Code and sign in to `plugin:arigato:arigato`.
+Then open your plugins in Claude Code, find **Arigato Automation** and authorize it. You sign in with Shopify.
 
 ## Sign in, and what the AI app can do
 
