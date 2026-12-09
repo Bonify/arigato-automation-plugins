@@ -18,6 +18,10 @@ bryan-local|Bryan local|https://bryan-bonify.ngrok.io/api/v2/mcp
 dan-local|Dan local|https://djp.ngrok.io/api/v2/mcp
 "
 
+# The same version as the production plugin: a tester gets a change only when
+# the version changes.
+VERSION=$(sed -n 's/.*"version": "\(.*\)".*/\1/p' claude/arigato/.claude-plugin/plugin.json)
+
 rm -rf testing
 ENTRIES=""
 for line in $(printf '%s' "$ENVIRONMENTS" | tr ' ' '_'); do
@@ -41,7 +45,7 @@ JSON
 {
   "name": "arigato-$name",
   "displayName": "Arigato Automation ($label)",
-  "version": "0.1.0",
+  "version": "$VERSION",
   "description": "TESTING ONLY. The Arigato Automation plugin, connected to the $label environment.",
   "author": {
     "name": "Bonify",

@@ -1,6 +1,6 @@
 ---
 name: copy-and-reuse-workflows
-description: Reuse Arigato Automation workflows instead of building from nothing - find a ready-made workflow in the Library, export a workflow, and import it to copy it inside one Shopify store or to another store, then check what the copy needs before it is turned on. Use when someone says "copy this workflow", "duplicate it", "move my workflows to my other store", "back up my workflows", "is there a template for this", "what does the Library have", or wants the same automation in several stores.
+description: Reuse Arigato Automation workflows instead of building from nothing - find a ready-made workflow in the Library, copy a workflow inside one Shopify store (export, then import), or export one for the person to import in another store, then check what the copy needs before it is turned on. Use when someone says "copy this workflow", "duplicate it", "move my workflows to my other store", "back up my workflows", "is there a template for this", "what does the Library have", or wants the same automation in several stores.
 ---
 
 # Copy and reuse workflows in Arigato
