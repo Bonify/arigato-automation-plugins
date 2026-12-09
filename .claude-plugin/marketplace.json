@@ -33,6 +33,24 @@
       "description": "TESTING ONLY. The Arigato Automation plugin, connected to the aa-p3 environment."
     },
     {
+      "name": "arigato-aa-p4",
+      "displayName": "Arigato Automation (aa-p4)",
+      "source": "./testing/arigato-aa-p4",
+      "description": "TESTING ONLY. The Arigato Automation plugin, connected to the aa-p4 environment."
+    },
+    {
+      "name": "arigato-aa-p5",
+      "displayName": "Arigato Automation (aa-p5)",
+      "source": "./testing/arigato-aa-p5",
+      "description": "TESTING ONLY. The Arigato Automation plugin, connected to the aa-p5 environment."
+    },
+    {
+      "name": "arigato-aa-p6",
+      "displayName": "Arigato Automation (aa-p6)",
+      "source": "./testing/arigato-aa-p6",
+      "description": "TESTING ONLY. The Arigato Automation plugin, connected to the aa-p6 environment."
+    },
+    {
       "name": "arigato-bryan-local",
       "displayName": "Arigato Automation (Bryan local)",
       "source": "./testing/arigato-bryan-local",
