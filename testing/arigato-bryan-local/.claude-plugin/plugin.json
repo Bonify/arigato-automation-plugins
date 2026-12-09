@@ -1,0 +1,10 @@
+{
+  "name": "arigato-bryan-local",
+  "displayName": "Arigato Automation (Bryan local)",
+  "version": "0.1.0",
+  "description": "TESTING ONLY. The Arigato Automation plugin, connected to the Bryan local environment.",
+  "author": {
+    "name": "Bonify",
+    "url": "https://www.bonify.io"
+  }
+}

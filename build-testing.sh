@@ -1,0 +1,77 @@
+#!/bin/sh
+# Makes the plugins of the "testing" branch: one for each environment, the
+# same as claude/arigato but with that environment's server address.
+# Run it on the testing branch after a change to claude/arigato, or to the
+# list below. Never run it on main: main holds the production plugin only.
+set -e
+cd "$(dirname "$0")"
+
+# name|label|server address
+ENVIRONMENTS="
+aa-p1|aa-p1|https://aa-p1.projects.bonify.io/api/v2/mcp
+aa-p2|aa-p2|https://aa-p2.projects.bonify.io/api/v2/mcp
+aa-p3|aa-p3|https://aa-p3.projects.bonify.io/api/v2/mcp
+bryan-local|Bryan local|https://bryan-bonify.ngrok.io/api/v2/mcp
+"
+
+rm -rf testing
+ENTRIES=""
+for line in $(printf '%s' "$ENVIRONMENTS" | tr ' ' '_'); do
+  name=$(printf '%s' "$line" | cut -d'|' -f1)
+  label=$(printf '%s' "$line" | cut -d'|' -f2 | tr '_' ' ')
+  url=$(printf '%s' "$line" | cut -d'|' -f3)
+  dir="testing/arigato-$name"
+  mkdir -p "$dir/.claude-plugin"
+  cp -R claude/arigato/skills "$dir/skills"
+  cat > "$dir/.mcp.json" <<JSON
+{
+  "mcpServers": {
+    "arigato": {
+      "type": "http",
+      "url": "$url"
+    }
+  }
+}
+JSON
+  cat > "$dir/.claude-plugin/plugin.json" <<JSON
+{
+  "name": "arigato-$name",
+  "displayName": "Arigato Automation ($label)",
+  "version": "0.1.0",
+  "description": "TESTING ONLY. The Arigato Automation plugin, connected to the $label environment.",
+  "author": {
+    "name": "Bonify",
+    "url": "https://www.bonify.io"
+  }
+}
+JSON
+  ENTRIES="$ENTRIES,
+    {
+      \"name\": \"arigato-$name\",
+      \"displayName\": \"Arigato Automation ($label)\",
+      \"source\": \"./testing/arigato-$name\",
+      \"description\": \"TESTING ONLY. The Arigato Automation plugin, connected to the $label environment.\"
+    }"
+done
+
+cat > .claude-plugin/marketplace.json <<JSON
+{
+  "name": "arigato-automation",
+  "owner": {
+    "name": "Bonify",
+    "url": "https://www.bonify.io"
+  },
+  "metadata": {
+    "description": "TESTING. The Arigato Automation plugin for each test environment, and the production one."
+  },
+  "plugins": [
+    {
+      "name": "arigato",
+      "displayName": "Arigato Automation (production)",
+      "source": "./claude/arigato",
+      "description": "The plugin merchants get. Its server address is production."
+    }$ENTRIES
+  ]
+}
+JSON
+echo "Made: $(ls testing | tr '\n' ' ')"
