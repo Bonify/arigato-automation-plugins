@@ -2,6 +2,7 @@
   "name": "arigato-automation",
   "owner": {
     "name": "Bonify",
+    "email": "support@bonify.io",
     "url": "https://www.bonify.io"
   },
   "metadata": {
@@ -12,55 +13,73 @@
       "name": "arigato",
       "displayName": "Arigato Automation (production)",
       "source": "./claude/arigato",
-      "description": "The plugin merchants get. Its server address is production."
+      "description": "The plugin merchants get. Its server address is production.",
+      "author": { "name": "Bonify", "email": "support@bonify.io", "url": "https://www.bonify.io" },
+      "homepage": "https://arigato.docs.bonify.io"
     },
     {
       "name": "arigato-aa-p1",
       "displayName": "Arigato Automation (aa-p1)",
       "source": "./testing/arigato-aa-p1",
-      "description": "TESTING ONLY. The Arigato Automation plugin, connected to the aa-p1 environment."
+      "description": "TESTING ONLY. The Arigato Automation plugin, connected to the aa-p1 environment.",
+      "author": { "name": "Bonify", "email": "support@bonify.io", "url": "https://www.bonify.io" },
+      "homepage": "https://arigato.docs.bonify.io"
     },
     {
       "name": "arigato-aa-p2",
       "displayName": "Arigato Automation (aa-p2)",
       "source": "./testing/arigato-aa-p2",
-      "description": "TESTING ONLY. The Arigato Automation plugin, connected to the aa-p2 environment."
+      "description": "TESTING ONLY. The Arigato Automation plugin, connected to the aa-p2 environment.",
+      "author": { "name": "Bonify", "email": "support@bonify.io", "url": "https://www.bonify.io" },
+      "homepage": "https://arigato.docs.bonify.io"
     },
     {
       "name": "arigato-aa-p3",
       "displayName": "Arigato Automation (aa-p3)",
       "source": "./testing/arigato-aa-p3",
-      "description": "TESTING ONLY. The Arigato Automation plugin, connected to the aa-p3 environment."
+      "description": "TESTING ONLY. The Arigato Automation plugin, connected to the aa-p3 environment.",
+      "author": { "name": "Bonify", "email": "support@bonify.io", "url": "https://www.bonify.io" },
+      "homepage": "https://arigato.docs.bonify.io"
     },
     {
       "name": "arigato-aa-p4",
       "displayName": "Arigato Automation (aa-p4)",
       "source": "./testing/arigato-aa-p4",
-      "description": "TESTING ONLY. The Arigato Automation plugin, connected to the aa-p4 environment."
+      "description": "TESTING ONLY. The Arigato Automation plugin, connected to the aa-p4 environment.",
+      "author": { "name": "Bonify", "email": "support@bonify.io", "url": "https://www.bonify.io" },
+      "homepage": "https://arigato.docs.bonify.io"
     },
     {
       "name": "arigato-aa-p5",
       "displayName": "Arigato Automation (aa-p5)",
       "source": "./testing/arigato-aa-p5",
-      "description": "TESTING ONLY. The Arigato Automation plugin, connected to the aa-p5 environment."
+      "description": "TESTING ONLY. The Arigato Automation plugin, connected to the aa-p5 environment.",
+      "author": { "name": "Bonify", "email": "support@bonify.io", "url": "https://www.bonify.io" },
+      "homepage": "https://arigato.docs.bonify.io"
     },
     {
       "name": "arigato-aa-p6",
       "displayName": "Arigato Automation (aa-p6)",
       "source": "./testing/arigato-aa-p6",
-      "description": "TESTING ONLY. The Arigato Automation plugin, connected to the aa-p6 environment."
+      "description": "TESTING ONLY. The Arigato Automation plugin, connected to the aa-p6 environment.",
+      "author": { "name": "Bonify", "email": "support@bonify.io", "url": "https://www.bonify.io" },
+      "homepage": "https://arigato.docs.bonify.io"
     },
     {
       "name": "arigato-bryan-local",
       "displayName": "Arigato Automation (Bryan local)",
       "source": "./testing/arigato-bryan-local",
-      "description": "TESTING ONLY. The Arigato Automation plugin, connected to the Bryan local environment."
+      "description": "TESTING ONLY. The Arigato Automation plugin, connected to the Bryan local environment.",
+      "author": { "name": "Bonify", "email": "support@bonify.io", "url": "https://www.bonify.io" },
+      "homepage": "https://arigato.docs.bonify.io"
     },
     {
       "name": "arigato-dan-local",
       "displayName": "Arigato Automation (Dan local)",
       "source": "./testing/arigato-dan-local",
-      "description": "TESTING ONLY. The Arigato Automation plugin, connected to the Dan local environment."
+      "description": "TESTING ONLY. The Arigato Automation plugin, connected to the Dan local environment.",
+      "author": { "name": "Bonify", "email": "support@bonify.io", "url": "https://www.bonify.io" },
+      "homepage": "https://arigato.docs.bonify.io"
     }
   ]
 }

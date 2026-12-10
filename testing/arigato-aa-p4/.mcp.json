@@ -1,6 +1,6 @@
 {
   "mcpServers": {
-    "arigato": {
+    "Arigato Automation": {
       "type": "http",
       "url": "https://aa-p4.projects.bonify.io/api/v2/mcp"
     }

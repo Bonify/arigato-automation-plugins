@@ -31,10 +31,11 @@ for line in $(printf '%s' "$ENVIRONMENTS" | tr ' ' '_'); do
   dir="testing/arigato-$name"
   mkdir -p "$dir/.claude-plugin"
   cp -R claude/arigato/skills "$dir/skills"
+  cp claude/arigato/logo.png "$dir/logo.png"
   cat > "$dir/.mcp.json" <<JSON
 {
   "mcpServers": {
-    "arigato": {
+    "Arigato Automation": {
       "type": "http",
       "url": "$url"
     }
@@ -49,8 +50,12 @@ JSON
   "description": "TESTING ONLY. The Arigato Automation plugin, connected to the $label environment.",
   "author": {
     "name": "Bonify",
+    "email": "support@bonify.io",
     "url": "https://www.bonify.io"
-  }
+  },
+  "homepage": "https://arigato.docs.bonify.io",
+  "repository": "https://github.com/Bonify/arigato-automation-plugins",
+  "icon": "./logo.png"
 }
 JSON
   ENTRIES="$ENTRIES,
@@ -58,7 +63,9 @@ JSON
       \"name\": \"arigato-$name\",
       \"displayName\": \"Arigato Automation ($label)\",
       \"source\": \"./testing/arigato-$name\",
-      \"description\": \"TESTING ONLY. The Arigato Automation plugin, connected to the $label environment.\"
+      \"description\": \"TESTING ONLY. The Arigato Automation plugin, connected to the $label environment.\",
+      \"author\": { \"name\": \"Bonify\", \"email\": \"support@bonify.io\", \"url\": \"https://www.bonify.io\" },
+      \"homepage\": \"https://arigato.docs.bonify.io\"
     }"
 done
 
@@ -67,6 +74,7 @@ cat > .claude-plugin/marketplace.json <<JSON
   "name": "arigato-automation",
   "owner": {
     "name": "Bonify",
+    "email": "support@bonify.io",
     "url": "https://www.bonify.io"
   },
   "metadata": {
@@ -77,7 +85,9 @@ cat > .claude-plugin/marketplace.json <<JSON
       "name": "arigato",
       "displayName": "Arigato Automation (production)",
       "source": "./claude/arigato",
-      "description": "The plugin merchants get. Its server address is production."
+      "description": "The plugin merchants get. Its server address is production.",
+      "author": { "name": "Bonify", "email": "support@bonify.io", "url": "https://www.bonify.io" },
+      "homepage": "https://arigato.docs.bonify.io"
     }$ENTRIES
   ]
 }

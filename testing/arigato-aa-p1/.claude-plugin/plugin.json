@@ -1,10 +1,14 @@
 {
   "name": "arigato-aa-p1",
   "displayName": "Arigato Automation (aa-p1)",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "TESTING ONLY. The Arigato Automation plugin, connected to the aa-p1 environment.",
   "author": {
     "name": "Bonify",
+    "email": "support@bonify.io",
     "url": "https://www.bonify.io"
-  }
+  },
+  "homepage": "https://arigato.docs.bonify.io",
+  "repository": "https://github.com/Bonify/arigato-automation-plugins",
+  "icon": "./logo.png"
 }
