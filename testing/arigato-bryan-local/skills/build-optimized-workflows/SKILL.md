@@ -225,7 +225,8 @@ Take it that the app's own steps do what they say: a loop runs once for each ite
 
 ## How to answer
 
-- Give the workflow's name and id, and the steps in order, one line each.
+- **Give the link when it helps.** Each tool answer about a workflow has `workflow.editor_url`, which opens the workflow in the editor in the Shopify admin. When you report that you made or changed a workflow, or when the person will want to open one next (to check it, test it or turn it on), give the link, with the workflow's name as its text, without being asked. Once for each workflow in an answer is enough: not on every mention, and not in a short answer to a question along the way.
+- Give the workflow's name, its link and its id, and the steps in order, one line each.
 - Say what you assumed, and what the request did not say.
 - List what the person must do before it is on: fill in variables, connect an integration, give a permission (`get_permissions`). For an integration, `get_integrations` says whether it is on. One with no settings you can turn on (`integrations_enable`, after a yes). One with settings is turned on by the person: give them its `settings_url` and never ask for its key.
 - Say that it is off and has not run, and how to test it on one object.

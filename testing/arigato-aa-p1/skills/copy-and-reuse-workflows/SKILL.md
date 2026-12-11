@@ -59,6 +59,7 @@ Then use the `review-workflow` skill on the copy for the rest.
 
 ## How to answer
 
-- Say what was copied, to where, and the new workflow's id and name.
+- **Give the link when it helps.** Each tool answer about a workflow has `workflow.editor_url`, which opens the workflow in the editor in the Shopify admin. When you report that you made or changed a workflow, or when the person will want to open one next (to check it, test it or turn it on), give the link, with the workflow's name as its text, without being asked. Once for each workflow in an answer is enough: not on every mention, and not in a short answer to a question along the way.
+- Say what was copied, to where, and the new workflow's name, link and id.
 - Say that it is off, and list what must be checked or set before it is turned on, most important first.
 - Say what you did not do: turn it on, set its schedule, connect an integration.

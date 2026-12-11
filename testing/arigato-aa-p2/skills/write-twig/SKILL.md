@@ -28,6 +28,7 @@ Arigato uses Twig, not Liquid, and it adds its own filters, functions and tokens
 
 ## How to answer
 
+- **Give the link when it helps.** Each tool answer about a workflow has `workflow.editor_url`, which opens the workflow in the editor in the Shopify admin. When you report that you made or changed a workflow, or when the person will want to open one next (to check it, test it or turn it on), give the link, with the workflow's name as its text, without being asked. Once for each workflow in an answer is enough: not on every mention, and not in a short answer to a question along the way.
 - Give the complete code block, ready to paste, and say which field of which step it goes in.
 - Say in one or two sentences what the code does. Explain a filter only when it is not obvious.
 - Say that `check_twig` passed. If you could not check it, say that instead.

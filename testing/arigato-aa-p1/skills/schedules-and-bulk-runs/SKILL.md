@@ -94,6 +94,7 @@ Starting either one raises the workflow's priority, so its jobs are worked befor
 
 ## How to answer
 
+- **Give the link when it helps.** Each tool answer about a workflow has `workflow.editor_url`, which opens the workflow in the editor in the Shopify admin. When you report that you made or changed a workflow, or when the person will want to open one next (to check it, test it or turn it on), give the link, with the workflow's name as its text, without being asked. Once for each workflow in an answer is enough: not on every mention, and not in a short answer to a question along the way.
 - Say what will run, on which objects (the filter in plain words, and the count), and when (the times, with the timezone).
 - After a start, give the job's state and where to watch it: the workflow's Jobs tab.
 - Say what you did not do: a schedule saved but not turned on, a bulk run counted but not started.

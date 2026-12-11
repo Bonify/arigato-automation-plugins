@@ -60,6 +60,7 @@ This is a check of the whole account, not of one workflow. It reads only: nothin
 
 ## How to answer
 
+- **Give the link when it helps.** Each tool answer about a workflow has `workflow.editor_url`, which opens the workflow in the editor in the Shopify admin. When you report that you made or changed a workflow, or when the person will want to open one next (to check it, test it or turn it on), give the link, with the workflow's name as its text, without being asked. Once for each workflow in an answer is enough: not on every mention, and not in a short answer to a question along the way.
 - Lead with one line: all is well, or the worst problem.
 - Then at most five findings, worst first. For each: what is wrong, the number that shows it, the workflow's name and id, and the next step.
 - Say what you checked and found fine, in one line, so the person knows it was looked at.

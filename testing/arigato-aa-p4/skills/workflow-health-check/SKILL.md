@@ -81,6 +81,7 @@ This is a check of how the workflows are built, all of them together. It reads o
 
 ## How to answer
 
+- **Give the link when it helps.** Each tool answer about a workflow has `workflow.editor_url`, which opens the workflow in the editor in the Shopify admin. When you report that you made or changed a workflow, or when the person will want to open one next (to check it, test it or turn it on), give the link, with the workflow's name as its text, without being asked. Once for each workflow in an answer is enough: not on every mention, and not in a short answer to a question along the way.
 - Lead with one line: how many workflows you read, and the worst finding, or that you found none.
 - Then the findings, worst first. A cause with numbers behind it and workflows waiting on it comes before everything; then conflicts, workflows that run on every event, copies, steps that can only fail, and notes. Name the workflows that are late only because they wait, and say that they are not at fault. At most seven; say how many more there are.
 - For each: the workflows by name and id, what happens in plain words ("each time **A** sets the shipping text, **B** clears it, and that starts **A** again"), the number that shows it when there is one, and what to change.

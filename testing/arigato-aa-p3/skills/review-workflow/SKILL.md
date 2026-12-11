@@ -44,6 +44,10 @@ Read the workflow from the store, explain it in plain words, and check that it i
 
 8. **Look at its history if it has run.** `get_workflow_activity` and `get_metrics` show what it did. Many runs that end in "Nothing to do", or many runs for few objects, mean the workflow runs far more often than it has work.
 
+## Give the link
+
+Each tool answer about a workflow has `workflow.editor_url`, which opens the workflow in the editor in the Shopify admin. Give it once with your review, with the workflow's name as its text, so the person can open what you reviewed. Do not repeat it on every mention.
+
 ## When the person wants a new automation
 
 Call `search_workflow_library` first: there may be a ready-made workflow. Tell the person its name and what it does, and that they install it from the Library page in the app. When nothing fits, build it with the `build-optimized-workflows` skill.
