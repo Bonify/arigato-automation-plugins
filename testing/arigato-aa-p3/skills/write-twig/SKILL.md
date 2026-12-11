@@ -7,6 +7,8 @@ description: Write, fix or explain Twig code for Arigato Automation, the Shopify
 
 Arigato uses Twig, not Liquid, and it adds its own filters, functions and tokens. Code that looks right can still fail there. Look names up and check the code with the app's own engine before you give it to anyone. All tools below are on the `arigato` MCP server.
 
+**Before you write a Custom Condition or a Custom Action for a workflow, check that a plain step cannot do it.** `get_condition_docs` gives an object's fields and their operators, and `get_action_docs` gives the built-in actions. A merchant can read and change a plain step in the editor; most cannot read Twig. Code is the right tool for real logic (a calculation, a decision with many inputs, a lookup); it is the wrong one for a plain check or a plain change that a step states in words. Say why each code step is code. Twig in an action's own setting (an email body, a tag, a value) is normal and needs no such check.
+
 ## Steps
 
 1. **Know where the code goes.** Ask, or read it: which workflow, which step, and which object the workflow runs on (order, customer, product and so on). When the code is in an existing step, call `workflows_get` to find the step's number, then `workflows_get_step` to read what is saved there.

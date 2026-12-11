@@ -5,7 +5,45 @@ description: Build a new Arigato Automation workflow, or add steps to one, for a
 
 # Build an optimized workflow in Arigato
 
-A workflow is a trigger, then steps: conditions, actions, waits, loops and parallel paths. Build with the app's own steps first. One big block of custom code is the last choice: it is harder for the merchant to read and change, it has hard limits, and nothing can test it before it runs on a real order. All tools below are on the `arigato` MCP server.
+A workflow is a trigger, then steps: conditions, actions, waits, loops and parallel paths. Use plain steps for what they state well, and custom code for the logic that needs it. One big block of code that does a whole job is rarely the right result: it is harder for the merchant to read and change, it has hard limits, and nothing can test it before it runs on a real order. All tools below are on the `arigato` MCP server.
+
+## Plain steps and code: choose for each part
+
+The app has two kinds of tools, and both are there for a reason.
+
+- **Plain steps** (a condition step, a built-in action, a loop) show what they do in words and have a form. The merchant can read them, check them and change them in the editor.
+- **Custom Condition and Custom Action** are Twig. They do what no plain step does, and for the right job they are the best tool: one clear piece of logic in one place. Most merchants cannot read or review them.
+
+The question for each part of a job is not "can I write this in Twig?". Almost everything can be written in Twig, in one step. The question is: **does this part need code, or is code only the shorter way for me to write it?**
+
+**Code is the right choice when the part is logic that plain steps state badly or not at all:**
+
+- A calculation over several values (a weight total, a margin, a date that is some days after another).
+- A decision with many inputs that depend on each other, where plain steps would be a deep tree of condition steps that is harder to read than ten lines of code.
+- A lookup in a table (a region for each postal code, a location for each vendor).
+- A comparison no operator makes (one field with another field, a count of the items that pass a test).
+- A text built from many fields with its own rules.
+- Work on many items that must be decided together, before a loop acts on each.
+- A job that would need so many plain steps that the outline is no longer readable.
+
+**Code is the shortcut, not the right choice, when:**
+
+- It tests one field against one value, or a few such tests joined with AND and OR. That is a condition step with rules.
+- It only calls one built-in action with `RUN_ACTION`, with no logic around it. That is an action step.
+- It does the whole job (the checks, the decision and every change) in one block, when some of those parts are plain checks and plain changes.
+- It does for each item what a loop with plain steps does.
+
+**The usual good result is a mix.** Plain condition steps turn away the objects with no work and make the simple choices. One Custom Action does the part that is real logic, and saves its answer with `SET_EXEC`. Plain steps then act on the answer (see "Passing values"). The person can read the outline, and the code is only where code is needed.
+
+How to work:
+
+- **Look at what exists for each part.** `get_condition_docs` gives an object's fields and their operators. `get_action_docs` (with `object_type`, or `search`) gives the built-in actions. Look also when you already know how to write the part in Twig: you choose well only when you know both ways.
+- **Then choose for each part, by what the person will have to read.** Two plain rules are better than one line of code. Ten lines of code are better than eight nested condition steps.
+- **A value in a setting is not a code step.** A token or a short expression in an action's own setting (an email body, a tag such as `{{ order.name }}`, a metafield value) is normal use of a built-in action.
+- **Say where the code is, and why.** In the design you show the person, and in the notes, name each Custom Condition and Custom Action, say in one line what it does, and say why it is code ("it adds up the weight of the items that ship from each location: no plain step does that").
+- **When the person asks for code, or for plain steps only, do that.** Say what they give up.
+
+A check before you build: if the design is a trigger and one or two Custom steps, and the job has several checks or several changes, ask of each part "does this need code?". Split out the parts that do not.
 
 **Optimized means two things.** The workflow works only when there is work to do: its first condition turns most events away, and after it has run once on an object it has nothing left to do there. And it fits the store: it does not write what another workflow writes, and it does not make the store's other workflows run for nothing. Workflows that fall behind, fail on every run or seem to loop are nearly always built against one of these, and the cause is often several workflows together, not one bad workflow. "What makes a workflow work well" and "The store's other workflows" below have the rules.
 
@@ -26,9 +64,9 @@ A workflow is a trigger, then steps: conditions, actions, waits, loops and paral
    2. A **built-in action** for each change. `get_action_docs` with `object_type` lists the actions for an object, and `search` finds one by what it does.
    3. A **loop** when the change is on each item of a list of the object (each fulfillment order of an order, each line item, each variant of a product).
    4. A **workflow variable** for a value the merchant will want to change later, or one that is not known yet.
-   5. A **Custom Action** only for what the steps above cannot do: a calculation over many values, or a decision with many inputs. Keep it to the calculation. Let condition steps and built-in actions do the rest, so the merchant can see and change them.
+   5. A **Custom Condition** or a **Custom Action** for the part that is real logic: a calculation over many values, a decision with many inputs, a lookup. It is the right tool there. Keep it to that part, and let condition steps and built-in actions do the plain checks and changes, so the merchant can see and change them. "Plain steps and code" above says how to choose.
 
-   Say the design to the person in a few lines before you build it, when it has more than a few steps.
+   Say the design to the person in a few lines before you build it, when it has more than a few steps. Mark each step that is code, with the reason no plain step does it.
 
 5. **Build it.**
    1. `workflows_create` makes the workflow. It is off and has no steps.
@@ -37,7 +75,7 @@ A workflow is a trigger, then steps: conditions, actions, waits, loops and paral
    4. Add each loop's own steps to the loop's workflow (see "Loops").
    5. Write the Twig with the `write-twig` guide, and pass every block through `check_twig`.
 
-6. **Read it back.** `workflows_get` gives the outline. Check the order of the steps and which path each one is on. Then go through "What makes a workflow work well" once more against what you built, the first rule above all: after one run on an object, is there anything left for the workflow to do there?
+6. **Read it back.** `workflows_get` gives the outline. Check the order of the steps and which path each one is on. Look at each Custom Condition and Custom Action once more: is all of it logic that needs code, or does it hold plain checks and plain changes that can be steps of their own? Move those out now. Then go through "What makes a workflow work well" once more against what you built, the first rule above all: after one run on an object, is there anything left for the workflow to do there?
 
 7. **Write the workflow's notes.** `workflows_update_settings` with `notes` (Markdown). The editor shows the notes with the workflow, so they are where the person, and the next agent, learn how to use it without reading every step. Write them for the merchant, short, in plain words:
    - What the workflow does, in one or two lines.
@@ -78,7 +116,7 @@ The rules:
 10. **Take it that the run is late.** Do not compare with "now" in a condition (an order "created less than 15 minutes ago" is never that when the run is an hour late): use the object's own dates. Make a second run on the same object harmless.
 11. **Leave the priority as it is.** A higher priority does not make the store faster: it moves the wait to the other workflows, and a busy workflow with a high priority can stop the rest from running at all.
 12. **A message is sent once.** An email or a notification on every update of an object needs a condition that is false after the first one (a tag such as `notified`).
-13. **One workflow with a list, not a copy for each value.** When the job is the same thing for each of many tags, locations or categories, build one workflow that holds the list (a variable, or a lookup in a Custom Action), not one workflow for each. Ten copies are ten tasks for each event. Say the cost in the notes: one mistake in the shared code stops all of them, so check each value's path.
+13. **One workflow with a list, not a copy for each value.** When the job is the same thing for each of many tags, locations or categories, build one workflow that holds the list, not one workflow for each. A short list is a condition step with one rule for each value (OR groups), or one rule with an operator that takes a list. Use a variable, or a lookup in a Custom Action, when the list is long or the merchant will change it often. Ten copies are ten tasks for each event. Say the cost in the notes: one mistake in the shared code stops all of them, so check each value's path.
 14. **Code is checked against real data.** `check_twig` proves that code compiles. Read the fields the code uses from `get_tokens`, and a GraphQL field from `search_shopify_schema`: a field that Shopify removed fails on every run.
 
 When the person asks for something these rules speak against, build what they asked for only after you have said the cost in plain words and offered the other way: "This will run on every product update, about N a day in this store. A nightly schedule does the same work once for each product. Which do you want?"
@@ -108,6 +146,7 @@ When you see, on the way, a workflow that fails on every run, one that has waite
 - "Else if" is another condition step on the false path of the one before.
 - One step can hold several rules. `workflows_add_condition_rule` with a `group` adds an AND to that group; with no group it starts a new OR group. Use this before you add a second step for the same paths.
 - `get_condition_docs` gives the fields of an object and the operators of each. For a list such as tags, choose with care between "any item" and "no item": "any tag is not X" is true for almost every order, "no tag equals X" is what people mean.
+- Look for the field first. Most checks have one: tags, totals, dates, addresses, the customer of an order, metafields, the items of a list with "any item" and "no item". Several plain rules in one step are better than one rule in code.
 - The "Custom Condition" field of an object is Twig: the rule is true when the code prints `true`. The add tool's answer with no field lists the fields an object has, this one among them when it has it. Use it for a check that no field has, and to read a value that an earlier Custom Action saved for the run (see "Passing values"): `{{ exec["decision"] == "ship" ? "true" : "false" }}`.
 - Parallel paths (`workflows_add_parallel_paths`) run all their paths at once. They are not a choice between paths: for that, use a condition step.
 
@@ -147,6 +186,7 @@ Take it that the app's own steps do what they say: a loop runs once for each ite
 
 ## Custom Action
 
+- A Custom Action is for logic that plain steps state badly or not at all (see "Plain steps and code"). Keep each one to one job.
 - A Custom Action is Twig that calls other actions with `RUN_ACTION` (now) or `QUEUE_ACTION` (later, as its own job). `get_custom_action_spec` gives each action's arguments.
 - **Limits, for each Custom Action step:** 25 `RUN_ACTION` calls, 250 `QUEUE_ACTION` calls, and 10 seconds of run time. Reading a token that needs a call to Shopify uses that time too. Over a limit, the step fails with an error; what it did before that stays done. You cannot change these limits.
 - When the work does not fit, split it over more than one Custom Action step and pass values between them, or move the per-item work into a loop.
@@ -158,7 +198,7 @@ Take it that the app's own steps do what they say: a loop runs once for each ite
 
 - `{% do SET_EXEC("name", value) %}` in a Custom Action saves a value for the rest of the run. Later steps read it as `exec["name"]` in their Twig, and a condition step reads it with a Custom Condition. Loops below read it too.
 - **Use a new name each time.** A later step that saves under a name that is already there does not replace the value for the steps after it. Save `stock_1`, `stock_2`, not `stock` twice.
-- This is how one Custom Action decides and plain steps act: the code saves the decision, then a condition step for each outcome reads it.
+- This is how one Custom Action decides and plain steps act: the code saves the decision, then a condition step for each outcome reads it. Use it only for a decision that condition steps on the object's own fields cannot make. When they can, use them: the person then reads the rule in the editor, not in code.
 - A value the order should carry (so that other tools and people see it) goes on the order itself: a tag, a note attribute or a metafield. The action that adds a note attribute replaces one of the same name.
 
 ## Reading data

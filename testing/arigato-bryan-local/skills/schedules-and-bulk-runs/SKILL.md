@@ -25,11 +25,12 @@ A workflow with a trigger runs once for one object when Shopify sends an event. 
 
 5. **Look before you run.** `workflows_find_objects` lists what a selection matches now, with each object's id and title, and `matches` gives the count of all. Nothing is saved and nothing runs. Show the person the count and a few of the objects.
 
-6. **Get a yes.** Say what will run, on how many objects, and when. Start only when the person says yes.
+6. **Say what will run.** Say what will run, on how many objects, and when. Then make the call: the person is asked to approve it, in their AI app or on a page in Arigato.
 
 7. **Start it.**
    - Schedule: `workflows_update_schedule` saves the times and the objects. `workflows_enable_schedule` turns it on.
-   - Bulk run: `workflows_start_bulk_run`. Call it first with `count_only` true when you have not counted yet; a count works when the workflow is off.
+   - Bulk run: `workflows_start_bulk_run`. Call it first with `count_only` true when you have not counted yet; a count works when the workflow is off, and it asks nobody.
+   - `workflows_enable_schedule` and the real `workflows_start_bulk_run` never run on your call alone. Either the answer comes back as the call's result, or the call answers `needs_approval` with `approval.approve_url`: give the person that link, say what they will be asked, and wait. `approvals_get` reads how it ended. Do not call again to hurry it, and do not say it started before an answer says so.
 
 8. **Watch it.** `workflows_get_schedule` gives the waiting or running job (`job`, with `total` and `processed`) and, when that one has ended, the result as `last_job`. `get_workflow_jobs` gives the Jobs page: the active jobs and the last ten. `get_workflow_activity` gives what each action did for each object. `runs_list` does not list the runs of a schedule or a bulk run.
 

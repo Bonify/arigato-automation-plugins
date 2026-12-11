@@ -51,4 +51,4 @@ When someone asks "are there logs we can check", say yes and read them.
 
 ## Changes need a yes
 
-`workflows_run`, `workflows_enable` and `workflows_disable` change the store, and a run cannot be undone. Never call them to "see what happens". Propose the action, wait for the person to agree, then call it once.
+`workflows_run`, `workflows_enable` and `workflows_disable` change the store, and a run cannot be undone. Never call them to "see what happens". Propose the action, wait for the person to agree, then call it once. `workflows_run` also asks the person to approve the run itself, in their AI app or on a page in Arigato.
