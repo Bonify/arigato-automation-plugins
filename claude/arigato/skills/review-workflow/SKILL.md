@@ -40,7 +40,7 @@ Read the workflow from the store, explain it in plain words, and check that it i
 
    Say each finding with its cost in plain words ("it runs again on every product update and changes nothing") and what to change. Not every late or failed run is the workflow's fault: a burst of updates from another system, or an account that is out of actions, does the same. Read the numbers (step 8) before you call a design wrong.
 
-7. **Do not test by running it.** `workflows_run` is a real run that changes the store, so it is not a test: use it only when the person asks for a run and says yes to what it will change. To say what the workflow would do for one object, read the steps and their settings and reason from them, and say that it is your reading, not a test.
+7. **Do not test by running it.** `workflows_run` is a real run that changes the store, so it is not a test: use it only when the person asks for a run, and the person is then asked to approve that run. To say what the workflow would do for one object, read the steps and their settings and reason from them, and say that it is your reading, not a test.
 
 8. **Look at its history if it has run.** `get_workflow_activity` and `get_metrics` show what it did. Many runs that end in "Nothing to do", or many runs for few objects, mean the workflow runs far more often than it has work.
 
@@ -54,6 +54,6 @@ Call `search_workflow_library` first: there may be a ready-made workflow. Tell t
 
 1. Say exactly what will happen and to what.
 2. Wait for the person to agree.
-3. Call the tool once. If you do not get an answer, read the result first (`runs_list` for a run, `workflows_list` for an import) before you call it again: a second `workflows_run` runs the workflow a second time.
+3. Call the tool once. `workflows_run` then asks the person to approve the run, in their AI app or on a page in Arigato (`needs_approval` with `approval.approve_url`: give them the link and wait; `approvals_get` reads how it ended). If you do not get an answer, read the result first (`runs_list` for a run, `workflows_list` for an import) before you call it again: a second `workflows_run` runs the workflow a second time.
 
 An imported workflow is saved off. Offer `workflows_enable` as a separate step, after the person has looked at it.
