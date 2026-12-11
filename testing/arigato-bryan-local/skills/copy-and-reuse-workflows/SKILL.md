@@ -12,6 +12,7 @@ There are two ways to get a workflow without building it step by step: the **Lib
 - **The person describes a job and has no workflow for it:** search the Library first. If nothing fits, build it with the `build-optimized-workflows` skill.
 - **The person has a workflow and wants it again** (a second version, another store, a backup): export and import.
 - **A small change to a workflow that exists:** do not copy. Change it with the `build-optimized-workflows` skill.
+- **The workflow is a Classic workflow** (`type` classic in `workflows_list` and `workflows_get`): it cannot be exported or copied, and you cannot make a Classic workflow. See "A Classic workflow" below.
 
 ## The Library
 
@@ -33,6 +34,17 @@ There are two ways to get a workflow without building it step by step: the **Lib
 4. **Tell them apart.** A copy has the same name as its original. Rename it with `workflows_update_settings` when both are in one store.
 5. **Check the copy before it is on** (next section).
 6. **Turning it on is a separate yes.** `workflows_enable` makes it run on real events. Ask.
+
+## A Classic workflow
+
+A Classic workflow is the older kind. The tools read it and never change, run, export or copy it.
+
+1. **Say it plainly.** You cannot copy a Classic workflow and you cannot build one.
+2. **Offer the other way.** You can build a new Canvas workflow that does the same job. Ask if they want it. Do not build it before they say yes.
+3. **After a yes, read it in full.** `workflows_get` gives its `groups`: each group's conditions and its actions with their settings. Build the Canvas workflow from that with the `build-optimized-workflows` skill. A hidden value (a password, a key) is not given to you: the person types it in the app.
+4. **Say what is different.** Name each thing you could not carry over or had to do in another way.
+5. **Keep the new workflow off, and warn about two.** The Classic workflow is still there and still on. If both are on, the job runs twice. The person turns the Classic one off in the app first; you cannot. Then turning the new one on is a separate yes.
+6. The person can also upgrade a Classic workflow to Canvas in the app. Say so: it is their choice.
 
 ## What to check in a copy
 
