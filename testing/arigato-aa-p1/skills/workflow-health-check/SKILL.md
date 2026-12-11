@@ -15,6 +15,7 @@ This is a check of how the workflows are built, all of them together. It reads o
 
 - **A store has one queue.** It is worked one task at a time. A workflow that takes a task for every event makes every other workflow late, so the workflow that is late is often not the one at fault.
 - **Each change a workflow makes to a product, an order or a customer makes Shopify send an "updated" event.** That event starts every workflow the store has on that object's "updated" trigger. So workflows are not separate: one that writes often makes all the others run often.
+- **Many actions skip themselves when they would change nothing.** "Add tags" does not run on an object that has the tags already, and "Remove tags" does not run on an object that does not have them. A skipped action writes nothing, so Shopify sends no new "updated" event. An action of this kind with no condition is thus not a loop, and it does not write on every event: do not report it as one. It writes one time for each object, then it is skipped. The workflow can still take a task in the queue for the event, so a condition that turns the event away is still worth a note, as a small saving and not as a fault. Actions that always run do not have this protection: an HTTP request, an email or other message, a log message, a custom action. For those, a missing condition is a real finding. When you are not sure that an action skips itself, say that you are not sure; do not call it a loop.
 - Most trouble comes from several workflows together. Read them as a set.
 
 ## Steps
