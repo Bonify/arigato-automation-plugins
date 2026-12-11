@@ -9,7 +9,7 @@ Read the workflow from the store, explain it in plain words, and check that it i
 
 ## Steps
 
-1. **Find it.** `workflows_list` lists the store's Canvas workflows; filter by `enabled`, `trigger` or `tag`. Classic workflows are not listed and cannot be read here: say so if the person asks about one.
+1. **Find it.** `workflows_list` lists the store's workflows; filter by `enabled`, `trigger`, `tag` or `type`. A Classic workflow (`type` classic, the older kind) can be reviewed too: `workflows_get` gives all of it in `groups` (each group's conditions and its actions with their settings), `get_workflow_activity` gives its recent action results, and it has no steps, draft or run records. It is read-only: no tool changes, runs or schedules it, so say what the person changes in the app.
 
 2. **Read it.** `workflows_get` gives the name, trigger, tags, variables and the outline of the steps: each step's number, kind, action and a one-line summary. `steps` is the live workflow, the version that runs. `draft` is not null when changes wait to be published: it is work in progress, with its own steps. Then call `workflows_get_step` for each step whose settings matter to the review (conditions, and actions that write, send or call out): it gives the settings in full, secrets hidden. Review the live steps, and say so when a draft differs.
 

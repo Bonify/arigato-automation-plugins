@@ -19,7 +19,7 @@ This is a check of how the workflows are built, all of them together. It reads o
 
 ## Steps
 
-1. **List them.** `workflows_list` with `enabled` true, every page (`next_page_token`). Workflows that are off cost nothing: leave them out unless the person asks. Say how many there are. Classic workflows are not listed and cannot be read here: say so, and ask whether the store has any, because they share the same queue and the same objects.
+1. **List them.** `workflows_list` with `enabled` true, every page (`next_page_token`). Workflows that are off cost nothing: leave them out unless the person asks. Say how many there are. Classic workflows (`type` classic, the older kind) are in the list: include them, because they share the same queue and the same objects. Read one with `workflows_get` (`groups`). They are read-only: no tool changes one, so a cure for a Classic workflow is a change the person makes in the app.
 
 2. **Group them by object and trigger.** Write the groups down: "product updated: 9 workflows", "order created: 3". The large groups on "updated" triggers are where to look first. "Product updated" is the busiest event a store has.
 
@@ -77,7 +77,7 @@ This is a check of how the workflows are built, all of them together. It reads o
 - A workflow that is built badly may still do what the person needs. Say the cost and the other way. Do not call their work wrong.
 - Not everything late is a workflow's fault. A burst of updates from another system, or an account out of actions, looks the same in the numbers: `store-health-check` tells them apart.
 - Do not count on the app's stop against a workflow starting on its own change to call a circle safe. It does nothing for a second workflow.
-- Say what the check cannot see: Classic workflows, other apps that write to the same objects, and what a step with code does beyond what you can read in it.
+- Say what the check cannot see: the run records of Classic workflows (they keep none), other apps that write to the same objects, and what a step with code does beyond what you can read in it.
 
 ## How to answer
 
