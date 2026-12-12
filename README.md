@@ -9,6 +9,7 @@ You need a Shopify store with Arigato Automation installed.
 | AI app | Plugin | Folder |
 |---|---|---|
 | Claude (the desktop app and Claude Code) | Arigato Automation | `claude/arigato` |
+| ChatGPT and Codex (OpenAI) | Arigato Automation | `openai/arigato` |
 
 A plugin has two parts:
 
@@ -45,12 +46,32 @@ claude plugin install arigato@arigato-automation
 
 Then open your plugins in Claude Code, find **Arigato Automation** and authorize it. You sign in with Shopify.
 
+## Install in ChatGPT and Codex
+
+ChatGPT and Codex use one plugin system. The plugin is in `openai/arigato`, and the list they read is `.agents/plugins/marketplace.json`.
+
+### Codex (the command line)
+
+```
+codex plugin marketplace add Bonify/arigato-automation-plugins
+```
+
+Then start `codex`, enter `/plugins`, choose the **Arigato Automation** marketplace and install **Arigato Automation**. Start a new session after the install. You sign in with Shopify when the plugin connects.
+
+### The ChatGPT desktop app
+
+A workspace admin imports this repository as a plugin marketplace from GitHub. After that, open the **Plugins** tab, find **Arigato Automation** and select the plus button to install it. Start a new chat after the install.
+
+### Without the plugin
+
+Add the server address as a custom MCP server: `https://apps.bonify.io/api/v2/mcp`. You get every tool. The skills are not installed, but the server gives their text to the AI app when it asks.
+
 ## Sign in, and what the AI app can do
 
 The first time the AI app uses the server, a page opens in Arigato Automation in your Shopify admin. It names the store, and you choose what the AI app can do:
 
 - **See your workflows.** Always included.
-- **Change and run workflows.** You are asked each time before it publishes changes, deletes a workflow or empties a queue.
+- **Change and run workflows.** You are asked each time before it runs a workflow, starts a bulk run, turns a schedule on, publishes changes, deletes a workflow or empties a queue.
 - **Read store data.** Products, collections, store settings and stored values. Never customers or orders.
 
 A connection works for one store: the store you are in when you sign in. To disconnect, open Arigato Automation and go to My Account, Connected apps.
