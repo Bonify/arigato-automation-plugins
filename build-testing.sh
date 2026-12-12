@@ -1,6 +1,8 @@
 #!/bin/sh
 # Makes the plugins of the "testing" branch: one for each environment, the
-# same as claude/arigato but with that environment's server address.
+# same as claude/arigato but with that environment's server address. It makes
+# the same set for ChatGPT and Codex (OpenAI), from openai/arigato, in
+# testing-openai/, with its own list in .agents/plugins/marketplace.json.
 # Run it on the testing branch after a change to claude/arigato, or to the
 # list below. Never run it on main: main holds the production plugin only.
 set -e
@@ -22,8 +24,9 @@ dan-local|Dan local|https://djp.ngrok.io/api/v2/mcp
 # the version changes.
 VERSION=$(sed -n 's/.*"version": "\(.*\)".*/\1/p' claude/arigato/.claude-plugin/plugin.json)
 
-rm -rf testing
+rm -rf testing testing-openai
 ENTRIES=""
+OPENAI_ENTRIES=""
 for line in $(printf '%s' "$ENVIRONMENTS" | tr ' ' '_'); do
   name=$(printf '%s' "$line" | cut -d'|' -f1)
   label=$(printf '%s' "$line" | cut -d'|' -f2 | tr '_' ' ')
@@ -58,6 +61,70 @@ JSON
   "icon": "./logo.png"
 }
 JSON
+  # The same plugin for ChatGPT and Codex. The sign-in addresses are on the
+  # same host as the server.
+  base=${url%/api/v2/mcp}
+  odir="testing-openai/arigato-$name"
+  mkdir -p "$odir"
+  cp -R openai/arigato/skills "$odir/skills"
+  cat > "$odir/mcp.json" <<JSON
+{
+  "\$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+  "mcpServers": {
+    "arigato": {
+      "type": "streamable-http",
+      "url": "$url",
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "oauth",
+            "authorizationUrl": "$base/oauth/triggers/authorize",
+            "tokenUrl": "$base/oauth/triggers/token",
+            "client": {
+              "mode": "cimd"
+            }
+          }
+        }
+      }
+    }
+  }
+}
+JSON
+  cat > "$odir/plugin.json" <<JSON
+{
+  "\$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "arigato-$name",
+  "version": "$VERSION",
+  "description": "TESTING ONLY. The Arigato Automation plugin, connected to the $label environment.",
+  "author": {
+    "name": "Bonify",
+    "email": "support@bonify.io",
+    "url": "https://www.bonify.io"
+  },
+  "homepage": "https://arigato.docs.bonify.io",
+  "repository": "https://github.com/Bonify/arigato-automation-plugins",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Arigato ($label)",
+        "shortDescription": "TESTING: $label",
+        "longDescription": "TESTING ONLY. The Arigato Automation plugin, connected to the $label environment.",
+        "developerName": "Bonify",
+        "category": "Productivity",
+        "capabilities": ["Read", "Write"],
+        "websiteURL": "https://arigato.docs.bonify.io"
+      }
+    }
+  }
+}
+JSON
+  OPENAI_ENTRIES="$OPENAI_ENTRIES,
+    {
+      \"name\": \"arigato-$name\",
+      \"source\": { \"source\": \"local\", \"path\": \"./testing-openai/arigato-$name\" },
+      \"policy\": { \"installation\": \"AVAILABLE\", \"authentication\": \"ON_INSTALL\" },
+      \"category\": \"Productivity\"
+    }"
   ENTRIES="$ENTRIES,
     {
       \"name\": \"arigato-$name\",
@@ -92,4 +159,22 @@ cat > .claude-plugin/marketplace.json <<JSON
   ]
 }
 JSON
+mkdir -p .agents/plugins
+cat > .agents/plugins/marketplace.json <<JSON
+{
+  "name": "arigato-automation",
+  "interface": {
+    "displayName": "Arigato Automation (testing)"
+  },
+  "plugins": [
+    {
+      "name": "arigato",
+      "source": { "source": "local", "path": "./openai/arigato" },
+      "policy": { "installation": "AVAILABLE", "authentication": "ON_INSTALL" },
+      "category": "Productivity"
+    }$OPENAI_ENTRIES
+  ]
+}
+JSON
 echo "Made: $(ls testing | tr '\n' ' ')"
+echo "Made for ChatGPT and Codex: $(ls testing-openai | tr '\n' ' ')"

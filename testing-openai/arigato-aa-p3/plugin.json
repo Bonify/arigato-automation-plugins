@@ -1,0 +1,26 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "arigato-aa-p3",
+  "version": "0.1.7",
+  "description": "TESTING ONLY. The Arigato Automation plugin, connected to the aa-p3 environment.",
+  "author": {
+    "name": "Bonify",
+    "email": "support@bonify.io",
+    "url": "https://www.bonify.io"
+  },
+  "homepage": "https://arigato.docs.bonify.io",
+  "repository": "https://github.com/Bonify/arigato-automation-plugins",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Arigato (aa-p3)",
+        "shortDescription": "TESTING: aa-p3",
+        "longDescription": "TESTING ONLY. The Arigato Automation plugin, connected to the aa-p3 environment.",
+        "developerName": "Bonify",
+        "category": "Productivity",
+        "capabilities": ["Read", "Write"],
+        "websiteURL": "https://arigato.docs.bonify.io"
+      }
+    }
+  }
+}

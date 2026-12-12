@@ -1,19 +1,61 @@
 {
   "name": "arigato-automation",
   "interface": {
-    "displayName": "Arigato Automation"
+    "displayName": "Arigato Automation (testing)"
   },
   "plugins": [
     {
       "name": "arigato",
-      "source": {
-        "source": "local",
-        "path": "./openai/arigato"
-      },
-      "policy": {
-        "installation": "AVAILABLE",
-        "authentication": "ON_INSTALL"
-      },
+      "source": { "source": "local", "path": "./openai/arigato" },
+      "policy": { "installation": "AVAILABLE", "authentication": "ON_INSTALL" },
+      "category": "Productivity"
+    },
+    {
+      "name": "arigato-aa-p1",
+      "source": { "source": "local", "path": "./testing-openai/arigato-aa-p1" },
+      "policy": { "installation": "AVAILABLE", "authentication": "ON_INSTALL" },
+      "category": "Productivity"
+    },
+    {
+      "name": "arigato-aa-p2",
+      "source": { "source": "local", "path": "./testing-openai/arigato-aa-p2" },
+      "policy": { "installation": "AVAILABLE", "authentication": "ON_INSTALL" },
+      "category": "Productivity"
+    },
+    {
+      "name": "arigato-aa-p3",
+      "source": { "source": "local", "path": "./testing-openai/arigato-aa-p3" },
+      "policy": { "installation": "AVAILABLE", "authentication": "ON_INSTALL" },
+      "category": "Productivity"
+    },
+    {
+      "name": "arigato-aa-p4",
+      "source": { "source": "local", "path": "./testing-openai/arigato-aa-p4" },
+      "policy": { "installation": "AVAILABLE", "authentication": "ON_INSTALL" },
+      "category": "Productivity"
+    },
+    {
+      "name": "arigato-aa-p5",
+      "source": { "source": "local", "path": "./testing-openai/arigato-aa-p5" },
+      "policy": { "installation": "AVAILABLE", "authentication": "ON_INSTALL" },
+      "category": "Productivity"
+    },
+    {
+      "name": "arigato-aa-p6",
+      "source": { "source": "local", "path": "./testing-openai/arigato-aa-p6" },
+      "policy": { "installation": "AVAILABLE", "authentication": "ON_INSTALL" },
+      "category": "Productivity"
+    },
+    {
+      "name": "arigato-bryan-local",
+      "source": { "source": "local", "path": "./testing-openai/arigato-bryan-local" },
+      "policy": { "installation": "AVAILABLE", "authentication": "ON_INSTALL" },
+      "category": "Productivity"
+    },
+    {
+      "name": "arigato-dan-local",
+      "source": { "source": "local", "path": "./testing-openai/arigato-dan-local" },
+      "policy": { "installation": "AVAILABLE", "authentication": "ON_INSTALL" },
       "category": "Productivity"
     }
   ]
