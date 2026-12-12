@@ -1,0 +1,20 @@
+{
+  "name": "arigato-automation",
+  "interface": {
+    "displayName": "Arigato Automation"
+  },
+  "plugins": [
+    {
+      "name": "arigato",
+      "source": {
+        "source": "local",
+        "path": "./openai/arigato"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}
