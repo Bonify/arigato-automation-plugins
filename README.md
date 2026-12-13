@@ -10,6 +10,7 @@ You need a Shopify store with Arigato Automation installed.
 |---|---|---|
 | Claude (the desktop app and Claude Code) | Arigato Automation | `claude/arigato` |
 | ChatGPT and Codex (OpenAI) | Arigato Automation | `openai/arigato` |
+| Grok Build and Grok (xAI) | Arigato Automation | `claude/arigato` (Grok Build reads the Claude plugin) |
 
 A plugin has two parts:
 
@@ -65,6 +66,29 @@ A workspace admin imports this repository as a plugin marketplace from GitHub. A
 ### Without the plugin
 
 Add the server address as a custom MCP server: `https://apps.bonify.io/api/v2/mcp`. You get every tool. The skills are not installed, but the server gives their text to the AI app when it asks.
+
+## Install in Grok
+
+### Grok Build (the command line)
+
+Grok Build reads the same plugin as Claude. No other file is necessary.
+
+```
+grok plugin marketplace add Bonify/arigato-automation-plugins
+```
+
+Then start `grok`, enter `/plugins`, open the **Marketplace** tab and install **Arigato Automation**. You sign in with Shopify when the plugin connects: enter `/mcps` and start the sign-in there if Grok does not ask.
+
+### Grok (grok.com)
+
+Grok on the web has no plugins. Add the server as a connector:
+
+1. Go to [grok.com/connectors](https://grok.com/connectors).
+2. Select **New Connector**, then **Custom**.
+3. Enter the server address: `https://apps.bonify.io/api/v2/mcp`.
+4. Sign in with Shopify.
+
+You get every tool. The skills are not installed, but the server gives their text to Grok when it asks.
 
 ## Sign in, and what the AI app can do
 
