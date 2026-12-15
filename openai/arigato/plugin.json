@@ -25,7 +25,9 @@
           "Use Arigato Automation to find out why my workflow did not run.",
           "Use Arigato Automation to build a workflow that tags VIP customers.",
           "Use Arigato Automation to check the health of my workflows."
-        ]
+        ],
+        "composerIcon": "./assets/logo.png",
+        "logo": "./assets/logo.png"
       }
     }
   }
