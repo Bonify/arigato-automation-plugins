@@ -67,6 +67,7 @@ JSON
   odir="testing-openai/arigato-$name"
   mkdir -p "$odir"
   cp -R openai/arigato/skills "$odir/skills"
+  cp -R openai/arigato/assets "$odir/assets"
   cat > "$odir/mcp.json" <<JSON
 {
   "\$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
@@ -112,7 +113,9 @@ JSON
         "developerName": "Bonify",
         "category": "Productivity",
         "capabilities": ["Read", "Write"],
-        "websiteURL": "https://arigato.docs.bonify.io"
+        "websiteURL": "https://arigato.docs.bonify.io",
+        "composerIcon": "./assets/logo.png",
+        "logo": "./assets/logo.png"
       }
     }
   }

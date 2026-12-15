@@ -19,7 +19,9 @@
         "developerName": "Bonify",
         "category": "Productivity",
         "capabilities": ["Read", "Write"],
-        "websiteURL": "https://arigato.docs.bonify.io"
+        "websiteURL": "https://arigato.docs.bonify.io",
+        "composerIcon": "./assets/logo.png",
+        "logo": "./assets/logo.png"
       }
     }
   }
