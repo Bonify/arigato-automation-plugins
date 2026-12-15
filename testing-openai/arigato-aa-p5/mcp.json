@@ -3,19 +3,7 @@
   "mcpServers": {
     "arigato": {
       "type": "streamable-http",
-      "url": "https://aa-p5.projects.bonify.io/api/v2/mcp",
-      "extensions": {
-        "com.openai": {
-          "auth": {
-            "type": "oauth",
-            "authorizationUrl": "https://aa-p5.projects.bonify.io/oauth/triggers/authorize",
-            "tokenUrl": "https://aa-p5.projects.bonify.io/oauth/triggers/token",
-            "client": {
-              "mode": "cimd"
-            }
-          }
-        }
-      }
+      "url": "https://aa-p5.projects.bonify.io/api/v2/mcp"
     }
   }
 }

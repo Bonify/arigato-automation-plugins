@@ -74,19 +74,7 @@ JSON
   "mcpServers": {
     "arigato": {
       "type": "streamable-http",
-      "url": "$url",
-      "extensions": {
-        "com.openai": {
-          "auth": {
-            "type": "oauth",
-            "authorizationUrl": "$base/oauth/triggers/authorize",
-            "tokenUrl": "$base/oauth/triggers/token",
-            "client": {
-              "mode": "cimd"
-            }
-          }
-        }
-      }
+      "url": "$url"
     }
   }
 }

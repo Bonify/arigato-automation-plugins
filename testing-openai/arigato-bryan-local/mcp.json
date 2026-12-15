@@ -3,19 +3,7 @@
   "mcpServers": {
     "arigato": {
       "type": "streamable-http",
-      "url": "https://bryan-bonify.ngrok.io/api/v2/mcp",
-      "extensions": {
-        "com.openai": {
-          "auth": {
-            "type": "oauth",
-            "authorizationUrl": "https://bryan-bonify.ngrok.io/oauth/triggers/authorize",
-            "tokenUrl": "https://bryan-bonify.ngrok.io/oauth/triggers/token",
-            "client": {
-              "mode": "cimd"
-            }
-          }
-        }
-      }
+      "url": "https://bryan-bonify.ngrok.io/api/v2/mcp"
     }
   }
 }
