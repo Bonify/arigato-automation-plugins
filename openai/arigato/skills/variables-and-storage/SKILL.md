@@ -20,13 +20,13 @@ When the person does not say which, ask what the value is for. "A value I change
 ## Workflow variables
 
 1. **Read first.** `get_workflow_variables` gives each variable's label, name, type, value (a Secret's value is never shown), choices, whether it can be changed per run, whether a step uses it, and the Twig that prints it.
-2. **Make one.** `workflows_create_variable` with `name`, `label` and `type`. Call it with no `type` to see the types; nothing is made then.
+2. **Make one.** `workflows_save_variable` (create true) with `name`, `label` and `type`. Call it with no `type` to see the types; nothing is made then.
    - `name` is what steps use: 3 to 30 characters, only a to z, 0 to 9 and _. It cannot be changed later, so choose it with care.
    - select, radios and checkboxes need `options`.
    - `value` is the first value.
    - The answer gives `twig`: what to put in a step's field to read the variable. A new variable changes nothing until a step reads it.
 3. **Change a value.** `workflows_set_variable_values` with `values`: each name with its new value. Call it with no `values` to see what each type takes. A value the type does not take is refused with the reason.
-4. **Change a variable's settings.** `workflows_update_variable`: label, description, choices, required. The name and the type cannot change: delete the variable and make it again.
+4. **Change a variable's settings.** `workflows_save_variable`: label, description, choices, required. The name and the type cannot change: delete the variable and make it again.
 5. **Delete one.** `workflows_delete_variable`. A variable that a step reads is not deleted: `used_in` gives the steps. Change those steps first, or get the person's yes and send `delete_anyway`. The check reads this workflow's steps only; a sub-workflow can read its parent's variables.
 
 ### What applies when
