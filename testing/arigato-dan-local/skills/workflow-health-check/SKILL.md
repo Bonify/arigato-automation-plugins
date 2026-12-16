@@ -9,7 +9,7 @@ This is a check of how the workflows are built, all of them together. It reads o
 
 - "Is my account OK now?" (usage, failures, queues) is the `store-health-check` skill. It reads numbers, and is quick.
 - One workflow, in depth, is the `review-workflow` skill.
-- The reason for each rule below is in the `build-optimized-workflows` skill (`get_how_to` with that topic). Read it once before a first check.
+- The reason for each rule below is in the `workflow-efficiency` skill, and for conflicts in the `workflow-conflict-check` skill (`get_how_to` with those topics). Read it once before a first check.
 
 ## What to know first
 

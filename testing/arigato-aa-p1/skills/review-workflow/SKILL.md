@@ -25,7 +25,7 @@ Read the workflow from the store, explain it in plain words, and check that it i
    - A schedule or bulk operation: `workflows_get_schedule` shows when it runs and which objects it is set to work on (filters, a segment, picked objects), and `workflows_find_objects` with `saved` lists what that matches now. It also shows the jobs (`jobs`).
    - A feature the plan does not have, or credits: `get_account_status`.
 
-6. **Look at what it costs the store.** A workflow can do the right thing and still make the store's workflows late. The `build-optimized-workflows` skill has the reason for each of these (`get_how_to` with that topic). Check:
+6. **Look at what it costs the store.** A workflow can do the right thing and still make the store's workflows late. The `workflow-efficiency` skill has the reason for each of these (`get_how_to` with that topic). Check:
    - **After one run on an object, is its condition false for that object?** If the condition does not test what the action sets (or tests a product's metafield where the action sets a variant's), it runs again on every later update.
    - An "updated" trigger with no condition, or with one that nearly every object passes. Read "one or more tags do not equal X" as it is written: it is true for almost every object.
    - "Add if X, remove if not X" where no side tests for the value: it acts on every event.

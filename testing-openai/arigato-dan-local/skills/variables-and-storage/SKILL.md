@@ -45,6 +45,13 @@ A variable that is marked as changeable per run can get its own value for one ru
 - `workflows_run` (On Demand and HTTP request workflows), a schedule (`workflows_update_schedule`) and a bulk run (`workflows_start_bulk_run`) each take `variables`.
 - Use this for "run it once with 20% in place of 10%". Do not change the saved value and change it back.
 
+## Values that are not known when a workflow is built
+
+- A workflow variable (`workflows_save_variable` (create true)) is a named value that the merchant can change without opening a step. Twig reads it as `{{ workflow_vars["NAME"].value }}`. A loop's workflow reads the variables of the top workflow.
+- Use one for an id, an address or a number that the merchant will give later. Tell them which variables to fill in, and where.
+- Some settings take only a value that is in the store now (a location, a collection). A variable cannot go in such a setting. Then call the action from a Custom Action and pass the variable as the argument, or build the step after the thing exists.
+- Looking a thing up by its name on every run also works, but it costs a call each run and breaks when someone renames it. Prefer an id in a variable.
+
 ## The Arigato Database and global variables
 
 1. **Overview.** `get_storage` with no `key`: each resource type's keys and how many rows, the shop's own values, the rows the "Run once" setting wrote, and the global variables with their values.
