@@ -70,7 +70,7 @@ A check before you build: if the design is a trigger and one or two Custom steps
 
 5. **Build it.**
    1. `workflows_create` makes the workflow. It is off and has no steps.
-   2. Make the variables (`workflows_create_variable`).
+   2. Make the variables (`workflows_save_variable` (create true)).
    3. Add the steps from top to bottom. Call each add tool once with no settings first: its answer (`can_set`) gives the setting names and the values each one takes. Do not guess a name or a value.
    4. Add each loop's own steps to the loop's workflow (see "Loops").
    5. Write the Twig with the `write-twig` guide, and pass every block through `check_twig`.
@@ -148,11 +148,11 @@ When you see, on the way, a workflow that fails on every run, one that has waite
 - `get_condition_docs` gives the fields of an object and the operators of each. For a list such as tags, choose with care between "any item" and "no item": "any tag is not X" is true for almost every order, "no tag equals X" is what people mean.
 - Look for the field first. Most checks have one: tags, totals, dates, addresses, the customer of an order, metafields, the items of a list with "any item" and "no item". Several plain rules in one step are better than one rule in code.
 - The "Custom Condition" field of an object is Twig: the rule is true when the code prints `true`. The add tool's answer with no field lists the fields an object has, this one among them when it has it. Use it for a check that no field has, and to read a value that an earlier Custom Action saved for the run (see "Passing values"): `{{ exec["decision"] == "ship" ? "true" : "false" }}`.
-- Parallel paths (`workflows_add_parallel_paths`) run all their paths at once. They are not a choice between paths: for that, use a condition step.
+- Parallel paths (`workflows_add_step` (type parallel_paths)) run all their paths at once. They are not a choice between paths: for that, use a condition step.
 
 ## Loops
 
-- `workflows_add_loop` with no `target_path` lists what the object can loop over (`lists`), for example `order.fulfillment_orders` or `order.line_items`.
+- `workflows_add_step` (type loop) with no `target_path` lists what the object can loop over (`lists`), for example `order.fulfillment_orders` or `order.line_items`.
 - A loop has its own workflow. The answer gives its id as `child_id`: add the loop's steps with the add tools and that id as `workflow_id`. Its changes go live with the top workflow.
 - The loop's workflow runs once for each item, on the item's own object type. A loop over `order.fulfillment_orders` runs on a fulfillment order, so the actions for a fulfillment order (move, hold, and so on) can be used there. They cannot be added to the order workflow itself.
 - In the loop's workflow the item has its own name (`fulfillment_order`), and the object of the workflow above is `parent` (`{{ parent.name }}` for the order). `order` is not a name there. Conditions can read the parent's fields too.
@@ -170,7 +170,7 @@ Step changes to a workflow that has been turned on wait in its draft and do not 
 
 ## Deleting a workflow
 
-`workflows_delete` deletes one workflow for good: its steps, its sub-workflows, its draft and its waiting items. There is no restore. Call it only when the person asked for that workflow, by name, to be deleted. It never deletes on your call: the person approves each delete, in their AI app or at the link the answer gives. Tell them its name, whether it is on, and what it does before you call. To keep a copy, export it first (`workflows_export`). When they only want it to stop, turn it off (`workflows_disable`). Do not say it is deleted until an answer says `deleted`.
+`workflows_delete` deletes one workflow for good: its steps, its sub-workflows, its draft and its waiting items. There is no restore. Call it only when the person asked for that workflow, by name, to be deleted. It never deletes on your call: the person approves each delete, in their AI app or at the link the answer gives. Tell them its name, whether it is on, and what it does before you call. To keep a copy, export it first (`workflows_export`). When they only want it to stop, turn it off (`workflows_set_enabled` (enabled false)). Do not say it is deleted until an answer says `deleted`.
 
 ## What is normal
 
@@ -210,7 +210,7 @@ Take it that the app's own steps do what they say: a loop runs once for each ite
 
 ## Values that are not known yet
 
-- A workflow variable (`workflows_create_variable`) is a named value that the merchant can change without opening a step. Twig reads it as `{{ workflow_vars["NAME"].value }}`. A loop's workflow reads the variables of the top workflow.
+- A workflow variable (`workflows_save_variable` (create true)) is a named value that the merchant can change without opening a step. Twig reads it as `{{ workflow_vars["NAME"].value }}`. A loop's workflow reads the variables of the top workflow.
 - Use one for an id, an address or a number that the merchant will give later. Tell them which variables to fill in, and where.
 - Some settings take only a value that is in the store now (a location, a collection). A variable cannot go in such a setting. Then call the action from a Custom Action and pass the variable as the argument, or build the step after the thing exists.
 - Looking a thing up by its name on every run also works, but it costs a call each run and breaks when someone renames it. Prefer an id in a variable.
@@ -220,7 +220,7 @@ Take it that the app's own steps do what they say: a loop runs once for each ite
 - **Put the workflow on the object the decision is about.** A decision about a whole order (where it ships from, whether it is held) belongs in an order workflow: one run for each order. It then acts on the order's parts with a loop.
 - A workflow on a part (a fulfillment order, a line item) runs once for each part. An order with three fulfillment orders gets three runs, which can run at the same moment and can each see the others' changes half done. Choose it only when each part is decided by itself, with nothing from the other parts.
 - A trigger starts the run when Shopify sends the event, and each step is queued, so a step runs a short time after the event, not at the same instant.
-- **Do not add a wait on a guess** that something is not ready yet. Build without it. In the first test run, look at whether the step found what it needed: a loop that found no items says "Loop skipped. No items found to loop over." If something was not ready, add a short wait step (`workflows_add_wait`) before that step then, and tell the person why.
+- **Do not add a wait on a guess** that something is not ready yet. Build without it. In the first test run, look at whether the step found what it needed: a loop that found no items says "Loop skipped. No items found to loop over." If something was not ready, add a short wait step (`workflows_add_step` (type wait)) before that step then, and tell the person why.
 - A wait step is also right when the person asked for a delay.
 
 ## How to answer
@@ -228,7 +228,7 @@ Take it that the app's own steps do what they say: a loop runs once for each ite
 - **Give the link when it helps.** Each tool answer about a workflow has `workflow.editor_url`, which opens the workflow in the editor in the Shopify admin. When you report that you made or changed a workflow, or when the person will want to open one next (to check it, test it or turn it on), give the link, with the workflow's name as its text, without being asked. Once for each workflow in an answer is enough: not on every mention, and not in a short answer to a question along the way.
 - Give the workflow's name, its link and its id, and the steps in order, one line each.
 - Say what you assumed, and what the request did not say.
-- List what the person must do before it is on: fill in variables, connect an integration, give a permission (`get_permissions`). For an integration, `get_integrations` says whether it is on. One with no settings you can turn on (`integrations_enable`, after a yes). One with settings is turned on by the person: give them its `settings_url` and never ask for its key.
+- List what the person must do before it is on: fill in variables, connect an integration, give a permission (`get_permissions`). For an integration, `get_integrations` says whether it is on. One with no settings you can turn on (`integrations_set_enabled` (enabled true), after a yes). One with settings is turned on by the person: give them its `settings_url` and never ask for its key.
 - Say that it is off and has not run, and how to test it on one object.
 - When a part of the request cannot be built with the tools, say so. Do not build something else in its place without saying.
 - Say what you found in the store's other workflows: a conflict, a workflow that will run on each of this one's changes, copies that could be one. Name each workflow, give the reason in one line, and say what you would do. Say it too when you looked and found nothing.

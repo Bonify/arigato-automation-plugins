@@ -16,7 +16,7 @@ This is a check of the whole account, not of one workflow. It reads only: nothin
 3. **Go one level down only where step 1 or 2 points.** Do not read every workflow.
    - A workflow with items waiting: `get_workflow_queue` says how many, at which steps, and what holds them (the workflow is off, the store is out of actions, a step cannot run, recent errors).
    - A workflow with failed actions: `get_workflow_activity` with `status` failed gives the workflow's error log: the latest failed runs and each action's message.
-   - A schedule or bulk operation cancelled by an error: `get_workflow_jobs`.
+   - A schedule or bulk operation cancelled by an error: `workflows_get_schedule`.
 
 4. **Check what the workflows depend on**, when failures point there.
    - `get_integrations` lists the services and whether this store has each one on. Name one integration to get the errors its actions logged in the last 14 days. A key that stopped working is fixed by the person on the integration's settings page (`settings_url`): never ask for the key.

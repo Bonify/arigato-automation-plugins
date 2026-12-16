@@ -33,7 +33,7 @@ There are two ways to get a workflow without building it step by step: the **Lib
    - A connection works for one store. To copy to another store, the import runs on a connection to that store. Say so when you have only one.
 4. **Tell them apart.** A copy has the same name as its original. Rename it with `workflows_update_settings` when both are in one store.
 5. **Check the copy before it is on** (next section).
-6. **Turning it on is a separate yes.** `workflows_enable` makes it run on real events. Ask.
+6. **Turning it on is a separate yes.** `workflows_set_enabled` (enabled true) makes it run on real events. Ask.
 
 ## A Classic workflow
 
