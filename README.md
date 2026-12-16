@@ -15,11 +15,15 @@ You need a Shopify store with Arigato Automation installed.
 A plugin has two parts:
 
 - **The connection** to the Arigato Automation server, which gives the AI app its tools. There is no key to copy: you sign in with Shopify.
-- **Nine skills.** A skill is a set of instructions that tells the AI app how to do a job with the tools, so you only ask in your own words.
+- **Thirteen skills.** A skill is a set of instructions that tells the AI app how to do a job with the tools, so you only ask in your own words.
 
 | Skill | What it does |
 |---|---|
 | `build-optimized-workflows` | Make a workflow, or add steps to one, in a way that fits the workflows you have |
+| `workflow-conflict-check` | Check a new or changed workflow against your other workflows |
+| `workflow-loops` | Add a loop that runs steps for each item of a list |
+| `workflow-custom-code` | Decide when a part needs custom code, and use it within its limits |
+| `workflow-efficiency` | Make a workflow run only when it has work to do |
 | `debug-workflow-run` | Find out why a run failed, was skipped, or did not start |
 | `review-workflow` | Explain a workflow and check it before you turn it on |
 | `write-twig` | Write and check Twig and Custom Action code |
