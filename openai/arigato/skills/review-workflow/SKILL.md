@@ -22,7 +22,7 @@ Read the workflow from the store, explain it in plain words, and check that it i
    - An action that needs an integration: `get_integrations` shows whether the store has it connected.
    - A condition that can never be met, or that is always met.
    - An action that changes many records or sends messages to customers, with no condition before it.
-   - A schedule or bulk operation: `workflows_get_schedule` shows when it runs and which objects it is set to work on (filters, a segment, picked objects), and `workflows_find_objects` with `saved` lists what that matches now. `get_workflow_jobs` shows the jobs.
+   - A schedule or bulk operation: `workflows_get_schedule` shows when it runs and which objects it is set to work on (filters, a segment, picked objects), and `workflows_find_objects` with `saved` lists what that matches now. It also shows the jobs (`jobs`).
    - A feature the plan does not have, or credits: `get_account_status`.
 
 6. **Look at what it costs the store.** A workflow can do the right thing and still make the store's workflows late. The `build-optimized-workflows` skill has the reason for each of these (`get_how_to` with that topic). Check:
@@ -54,10 +54,10 @@ Call `search_workflow_library` first: there may be a ready-made workflow. Tell t
 
 ## Changes need a yes
 
-`workflows_enable`, `workflows_disable`, `workflows_run` and `workflows_import` change the store. A run makes real changes in the store and in connected apps and cannot be undone. Before any of them:
+`workflows_set_enabled`, `workflows_run` and `workflows_import` change the store. A run makes real changes in the store and in connected apps and cannot be undone. Before any of them:
 
 1. Say exactly what will happen and to what.
 2. Wait for the person to agree.
 3. Call the tool once. `workflows_run` then asks the person to approve the run, in their AI app or on a page in Arigato (`needs_approval` with `approval.approve_url`: give them the link and wait; `approvals_get` reads how it ended). If you do not get an answer, read the result first (`runs_list` for a run, `workflows_list` for an import) before you call it again: a second `workflows_run` runs the workflow a second time.
 
-An imported workflow is saved off. Offer `workflows_enable` as a separate step, after the person has looked at it.
+An imported workflow is saved off. Offer `workflows_set_enabled` (enabled true) as a separate step, after the person has looked at it.
