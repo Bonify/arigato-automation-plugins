@@ -79,7 +79,7 @@ When a filter or a query matches nothing, a bulk run is refused (`nothing_matche
 Both a schedule and a bulk run are refused until all of these are true. The answer names the one that is not.
 
 - The workflow is on (`workflow_off`). A workflow whose only trigger is a schedule or a bulk operation does nothing by itself when it is on, so the person's yes to the schedule or the run covers turning it on: say that you did. A workflow that also has event triggers starts to run on those events: ask first.
-- It has no unpublished changes (`unapplied_changes`). The person publishes or discards them in the app, or you ask with `workflows_publish` and they approve it.
+- It has no unpublished changes (`unapplied_changes`). The person publishes or discards them in the app, or you ask with `workflows_publish` or `workflows_discard` and they approve it.
 - It has at least one action (`no_actions`).
 - The store's plan has schedules or bulk operations (`plan_feature_missing`), and today's limit is not used up (`usage_limit`).
 

@@ -25,6 +25,7 @@ The question for each part of a job is not "can I write this in Twig?". Almost e
 - A text built from many fields with its own rules.
 - Work on many items that must be decided together, before a loop acts on each.
 - A job that would need so many plain steps that the outline is no longer readable.
+- A value that a built-in action's form takes only as one fixed choice, when the job must work it out for each run. Example: "send each order to the nearest of our 24 locations". The form of "Move a fulfillment order" takes one fixed location, so plain steps need 24 paths, one move step in each. One Custom Action works out the location and calls the same action with it (`RUN_ACTION("fulfillment_order_move", { location_id: ... })`), and the 24 paths are not necessary. `get_custom_action_spec` says which actions code can call and with which arguments.
 
 **Code is the shortcut, not the right choice, when:**
 
@@ -70,3 +71,4 @@ A check before you build: if the design is a trigger and one or two Custom steps
 - A product's `tags` is one text, with commas. Split it, and trim each tag, before you compare.
 - Use a GraphQL request from code only for what the tokens do not have. `search_shopify_schema` gives the fields. `query_store` runs a read-only query on the real store and reports what it cost (`cost`): Shopify refuses a query that requests more than 1000 points, and the cost grows with each page size in the query. `query_store` cannot read orders or customers, so a query on those cannot be tried there.
 - `query_store` also finds the store's real ids (locations, collections, products). Put real ids in the workflow, not placeholders.
+- **A list from `query_store` comes in pages of 25 items at most.** The first page is not the full list: a store with 40 locations gives 25, and the other 15 are not shown. Ask for `pageInfo { hasNextPage endCursor }` in the query. While `hasNextPage` is true, send the query again with `after: "<endCursor>"`. Do not build on a list before you have all its pages, and say so when you worked with a part of it.
